@@ -1,0 +1,14 @@
+dao\LibroDAO.class
+dao\BajaDAO.class
+modelo\BajaBibliografica.class
+modelo\Libro.class
+modelo\Prestamo.class
+controlador\MainServlet.class
+conf\ConexionDB.class
+modelo\Reserva.class
+dao\UsuarioDAO.class
+dao\LectorDAO.class
+dao\ReservaDAO.class
+modelo\Usuario.class
+dao\PrestamoDAO.class
+modelo\Lector.class

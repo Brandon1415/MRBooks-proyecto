@@ -1,0 +1,325 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 10/03/2026, 20:26:40
+    Author     : ASUS
+*/
+
+/* ============================================================
+   tablas.css — MR Books
+   Estilos para tablas de datos, botones de editar/eliminar
+   por fila, paginación y estado vacío de tabla.
+   ============================================================ */
+
+/* ── CONTENEDOR DE TABLA ────────────────────────────────────── */
+/* Tarjeta que envuelve la tabla con sombra */
+.tabla-contenedor {
+    background: var(--blanco);
+    border-radius: var(--radio-md);
+    border: 1px solid var(--lila-claro);
+    box-shadow: var(--sombra-suave);
+    overflow: hidden;
+}
+
+/* Wrapper con scroll horizontal para tablas anchas */
+.tabla-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ── TABLA BASE ─────────────────────────────────────────────── */
+/* Tabla de datos principal de cada módulo */
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+/* ── CABECERA DE LA TABLA ───────────────────────────────────── */
+/* Fila de encabezados con fondo morado */
+.tabla-datos thead {
+    background: linear-gradient(90deg, var(--morado-oscuro), var(--purpura-medio));
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Celda de encabezado */
+.tabla-datos thead th {
+    padding: 13px 16px;
+    text-align: left;
+    font-family: 'Lato', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: rgba(255,255,255,0.9);
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.07);
+}
+/* Sin borde en la última columna del encabezado */
+.tabla-datos thead th:last-child { border-right: none; }
+
+/* Columna de acciones: centrada */
+.tabla-datos thead th.col-acciones { text-align: center; }
+
+/* ── FILAS DEL CUERPO DE LA TABLA ───────────────────────────── */
+/* Fila par con fondo levemente distinto */
+.tabla-datos tbody tr:nth-child(even) {
+    background: var(--gris-claro);
+}
+
+/* Fila impar con fondo blanco */
+.tabla-datos tbody tr:nth-child(odd) {
+    background: var(--blanco);
+}
+
+/* Hover sobre cualquier fila */
+.tabla-datos tbody tr:hover {
+    background: #f0e8fa;
+    transition: background 0.15s ease;
+}
+
+/* Celda de datos */
+.tabla-datos tbody td {
+    padding: 12px 16px;
+    color: var(--gris-texto);
+    border-bottom: 1px solid var(--lila-claro);
+    vertical-align: middle;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Última fila sin borde inferior */
+.tabla-datos tbody tr:last-child td { border-bottom: none; }
+
+/* Celda de acciones centrada */
+.tabla-datos tbody td.col-acciones {
+    text-align: center;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+/* Texto de celda en dos líneas (para nombres largos) */
+.tabla-datos tbody td.td-dos-lineas {
+    white-space: normal;
+    max-width: 180px;
+    line-height: 1.4;
+}
+
+/* Nombre principal en celda de dos líneas */
+.td-nombre-principal {
+    font-weight: 700;
+    color: var(--morado-oscuro);
+    display: block;
+}
+
+/* Detalle secundario en celda de dos líneas */
+.td-detalle {
+    font-size: 11px;
+    color: var(--gris-medio);
+    display: block;
+    margin-top: 2px;
+}
+
+/* ── BOTONES DE ACCIÓN POR FILA ─────────────────────────────── */
+/* Contenedor de los botones editar/eliminar de cada fila */
+.acciones-fila {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* Botón de editar (azul-morado) */
+.btn-editar {
+    background: var(--gris-claro);
+    border: 1px solid var(--lila-claro);
+    color: var(--purpura-medio);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion);
+}
+.btn-editar:hover {
+    background: var(--purpura-medio);
+    color: var(--blanco);
+    border-color: var(--purpura-medio);
+    transform: translateY(-1px);
+}
+
+/* Botón de eliminar (rojo) */
+.btn-eliminar {
+    background: var(--gris-claro);
+    border: 1px solid var(--lila-claro);
+    color: var(--rojo-error);
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion);
+}
+.btn-eliminar:hover {
+    background: var(--rojo-error);
+    color: var(--blanco);
+    border-color: var(--rojo-error);
+    transform: translateY(-1px);
+}
+
+/* ── ESTADO VACÍO ───────────────────────────────────────────── */
+/* Mensaje cuando la tabla no tiene resultados */
+.tabla-vacia {
+    text-align: center;
+    padding: 60px 24px;
+    color: var(--gris-medio);
+}
+
+/* Ícono grande en estado vacío */
+.tabla-vacia-icono {
+    font-size: 48px;
+    margin-bottom: 14px;
+    opacity: 0.4;
+    display: block;
+}
+
+/* Texto principal del estado vacío */
+.tabla-vacia-texto {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--gris-medio);
+    margin-bottom: 6px;
+}
+
+/* Texto secundario del estado vacío */
+.tabla-vacia-subtexto {
+    font-size: 13px;
+    color: #c0b0cc;
+}
+
+/* ── FOOTER DE LA TABLA: PAGINACIÓN ─────────────────────────── */
+/* Barra inferior de la tabla con info y paginación */
+.tabla-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-top: 1px solid var(--lila-claro);
+    background: var(--gris-claro);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Texto informativo (ej: "Mostrando 1-10 de 45") */
+.tabla-info {
+    font-size: 12px;
+    color: var(--gris-medio);
+}
+
+/* Contenedor de los botones de paginación */
+.paginacion {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+/* Botón individual de página */
+.pagina-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radio-sm);
+    border: 1px solid var(--lila-claro);
+    background: var(--blanco);
+    color: var(--purpura-medio);
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transicion);
+    font-weight: 700;
+}
+.pagina-btn:hover {
+    background: var(--purpura-medio);
+    color: var(--blanco);
+    border-color: var(--purpura-medio);
+}
+
+/* Botón de página activa (página actual) */
+.pagina-btn.activa {
+    background: var(--morado-oscuro);
+    color: var(--blanco);
+    border-color: var(--morado-oscuro);
+}
+
+/* Botón deshabilitado (primera/última página) */
+.pagina-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ── TABS (para reportes y otros módulos) ───────────────────── */
+/* Contenedor de las pestañas */
+.tabs-contenedor {
+    margin-bottom: 20px;
+}
+
+/* Lista de pestañas */
+.tabs-lista {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--lila-claro);
+    overflow-x: auto;
+}
+
+/* Pestaña individual */
+.tab-btn {
+    padding: 10px 22px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--gris-medio);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all var(--transicion);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: -2px;
+    letter-spacing: 0.3px;
+}
+.tab-btn:hover { color: var(--purpura-medio); }
+
+/* Pestaña activa */
+.tab-btn.activo {
+    color: var(--morado-oscuro);
+    border-bottom-color: var(--purpura-medio);
+}
+
+/* Panel de contenido de cada pestaña */
+.tab-panel {
+    display: none;
+    animation: tabEntrar 0.22s ease;
+}
+/* Panel activo visible */
+.tab-panel.activo { display: block; }
+
+/* Animación de entrada del panel de pestaña */
+@keyframes tabEntrar {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}

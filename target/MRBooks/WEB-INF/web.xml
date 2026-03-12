@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+         version="3.1">
+
+    <!-- ════════════════════════════════════════════════════
+         Información general de la aplicación
+         ════════════════════════════════════════════════════ -->
+    <display-name>MRBooks</display-name>
+    <description>Sistema de Gestión Bibliotecaria MR Books</description>
+
+    <!-- ════════════════════════════════════════════════════
+         Servlet único: MainServlet (Front Controller)
+         Recibe TODAS las peticiones del sistema
+         ════════════════════════════════════════════════════ -->
+    <servlet>
+        <servlet-name>MainServlet</servlet-name>
+        <servlet-class>controlador.MainServlet</servlet-class>
+        <!-- Cargar el servlet al iniciar la aplicación (orden 1) -->
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- Mapeo del servlet: todas las peticiones a /MainServlet -->
+    <servlet-mapping>
+        <servlet-name>MainServlet</servlet-name>
+        <url-pattern>/MainServlet</url-pattern>
+    </servlet-mapping>
+
+    <!-- ════════════════════════════════════════════════════
+         Página de inicio: redirige al login o dashboard
+         según si hay sesión activa
+         ════════════════════════════════════════════════════ -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <!-- ════════════════════════════════════════════════════
+         Página de error 404: redirigir al dashboard
+         ════════════════════════════════════════════════════ -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/vistas/dashboard.jsp</location>
+    </error-page>
+
+    <!-- ════════════════════════════════════════════════════
+         Página de error 500: mostrar error interno
+         ════════════════════════════════════════════════════ -->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/vistas/login.jsp</location>
+    </error-page>
+
+    <!-- ════════════════════════════════════════════════════
+         Configuración de sesión: 30 minutos de inactividad
+         ════════════════════════════════════════════════════ -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <!-- ════════════════════════════════════════════════════
+         Codificación UTF-8 para todos los JSPs
+         ════════════════════════════════════════════════════ -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+</web-app>

@@ -1,0 +1,349 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* ============================================================
+   formularios.css — MR Books
+   Estilos para modales CRUD, campos de formulario,
+   barra de filtros/búsqueda y selects de todas las vistas.
+   ============================================================ */
+
+/* ── ENCABEZADO DE MÓDULO ───────────────────────────────────── */
+/* Barra con título del módulo y botón "Agregar" */
+.modulo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Título h1 del módulo */
+.modulo-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: var(--morado-oscuro);
+}
+
+/* Descripción pequeña debajo del título */
+.modulo-descripcion {
+    font-size: 13px;
+    color: var(--gris-medio);
+    margin-top: 2px;
+    font-weight: 300;
+}
+
+/* ── BARRA DE FILTROS ───────────────────────────────────────── */
+/* Contenedor de búsqueda y filtros sobre la tabla */
+.barra-filtros {
+    background: var(--blanco);
+    border: 1px solid var(--lila-claro);
+    border-radius: var(--radio-md);
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    box-shadow: var(--sombra-suave);
+}
+
+/* Contenedor del campo de búsqueda con ícono */
+.busqueda-contenedor {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Ícono de lupa dentro del campo de búsqueda */
+.busqueda-icono {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gris-medio);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* Input de búsqueda en la barra de filtros */
+.busqueda-input {
+    width: 100%;
+    padding: 9px 12px 9px 36px;
+    border: 2px solid var(--lila-claro);
+    border-radius: var(--radio-sm);
+    font-size: 13px;
+    color: var(--gris-texto);
+    background: var(--gris-claro);
+    outline: none;
+    transition: all var(--transicion);
+}
+.busqueda-input:focus {
+    border-color: var(--purpura-medio);
+    background: var(--blanco);
+    box-shadow: 0 0 0 3px rgba(127, 76, 165, 0.10);
+}
+
+/* Select de filtro en la barra (ej: filtrar por estado) */
+.filtro-select {
+    padding: 9px 32px 9px 12px;
+    border: 2px solid var(--lila-claro);
+    border-radius: var(--radio-sm);
+    font-size: 13px;
+    color: var(--gris-texto);
+    background: var(--gris-claro);
+    outline: none;
+    cursor: pointer;
+    transition: all var(--transicion);
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239e8aae' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+.filtro-select:focus {
+    border-color: var(--purpura-medio);
+    background-color: var(--blanco);
+}
+
+/* Contador de resultados en la barra de filtros */
+.filtro-contador {
+    font-size: 12px;
+    color: var(--gris-medio);
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* ── OVERLAY DEL MODAL ──────────────────────────────────────── */
+/* Fondo oscuro semitransparente que cubre toda la pantalla */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 10, 50, 0.55);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: overlayEntrar 0.2s ease;
+    backdrop-filter: blur(3px);
+}
+
+/* Animación de entrada del overlay */
+@keyframes overlayEntrar {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ── CONTENEDOR DEL MODAL ───────────────────────────────────── */
+/* Caja blanca central del modal */
+.modal {
+    background: var(--blanco);
+    border-radius: var(--radio-lg);
+    width: 100%;
+    max-width: 580px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--sombra-fuerte);
+    animation: modalEntrar 0.28s ease;
+    border: 1px solid var(--lila-claro);
+}
+
+/* Animación de entrada del modal */
+@keyframes modalEntrar {
+    from { opacity: 0; transform: scale(0.93) translateY(-20px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+/* ── HEADER DEL MODAL ───────────────────────────────────────── */
+/* Barra superior del modal con título y botón cerrar */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--lila-claro);
+}
+
+/* Título del modal */
+.modal-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--morado-oscuro);
+}
+
+/* Botón X para cerrar el modal */
+.modal-cerrar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gris-medio);
+    font-size: 20px;
+    padding: 4px 8px;
+    border-radius: var(--radio-sm);
+    transition: all var(--transicion);
+    line-height: 1;
+}
+.modal-cerrar:hover {
+    background: var(--gris-claro);
+    color: var(--rojo-error);
+}
+
+/* ── BODY DEL MODAL ─────────────────────────────────────────── */
+/* Zona de contenido con los campos del formulario */
+.modal-body {
+    padding: 24px 28px;
+}
+
+/* ── GRID DE CAMPOS DEL FORMULARIO ──────────────────────────── */
+/* Grid de 2 columnas para los campos del formulario */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+}
+
+/* Campo que ocupa todo el ancho del grid */
+.form-campo-completo {
+    grid-column: 1 / -1;
+}
+
+/* ── CAMPO INDIVIDUAL DEL FORMULARIO ────────────────────────── */
+/* Contenedor de label + input */
+.form-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Label del campo del formulario */
+.form-campo label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--morado-oscuro);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Label con asterisco de campo requerido */
+.form-campo label .requerido {
+    color: var(--rojo-error);
+    margin-left: 3px;
+}
+
+/* Input de texto genérico en formularios del modal */
+.form-campo input[type="text"],
+.form-campo input[type="number"],
+.form-campo input[type="email"],
+.form-campo input[type="date"],
+.form-campo input[type="password"],
+.form-campo select,
+.form-campo textarea {
+    padding: 10px 14px;
+    border: 2px solid var(--lila-claro);
+    border-radius: var(--radio-sm);
+    font-size: 13px;
+    color: var(--gris-texto);
+    background: var(--gris-claro);
+    outline: none;
+    width: 100%;
+    transition: all var(--transicion);
+    font-family: 'Lato', sans-serif;
+}
+
+/* Estado enfocado del input */
+.form-campo input:focus,
+.form-campo select:focus,
+.form-campo textarea:focus {
+    border-color: var(--purpura-medio);
+    background: var(--blanco);
+    box-shadow: 0 0 0 3px rgba(127, 76, 165, 0.10);
+}
+
+/* Textarea con altura fija */
+.form-campo textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Select con flecha personalizada */
+.form-campo select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239e8aae' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+    cursor: pointer;
+}
+
+/* Input con estado de error (borde rojo) */
+.form-campo input.campo-invalido,
+.form-campo select.campo-invalido {
+    border-color: var(--rojo-error);
+    background: #fff5f5;
+}
+
+/* Mensaje de error debajo del campo */
+.campo-error-msg {
+    font-size: 11px;
+    color: var(--rojo-error);
+    display: none;
+    margin-top: 2px;
+}
+/* Mostrar mensaje cuando el campo tiene error */
+.form-campo input.campo-invalido ~ .campo-error-msg,
+.form-campo select.campo-invalido ~ .campo-error-msg {
+    display: block;
+}
+
+/* ── FOOTER DEL MODAL ───────────────────────────────────────── */
+/* Barra inferior del modal con botones de acción */
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 28px 22px;
+    border-top: 1px solid var(--lila-claro);
+}
+
+/* ── MODAL DE CONFIRMACIÓN DE ELIMINACIÓN ───────────────────── */
+/* Modal pequeño de confirmación antes de eliminar */
+.modal-confirmacion {
+    max-width: 420px;
+    text-align: center;
+    padding: 36px 32px;
+}
+
+/* Ícono de advertencia en el modal de confirmación */
+.modal-confirmacion-icono {
+    font-size: 48px;
+    margin-bottom: 16px;
+    display: block;
+}
+
+/* Título del modal de confirmación */
+.modal-confirmacion h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    color: var(--morado-oscuro);
+    margin-bottom: 10px;
+}
+
+/* Texto descriptivo del modal de confirmación */
+.modal-confirmacion p {
+    font-size: 14px;
+    color: var(--gris-medio);
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* Botones de acción del modal de confirmación */
+.modal-confirmacion-acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}

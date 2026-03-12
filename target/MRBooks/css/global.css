@@ -1,0 +1,378 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 10/03/2026, 20:21:55
+    Author     : ASUS
+*/
+
+/* ============================================================
+   global.css — MR Books
+   Variables globales, paleta de colores, reset base,
+   badges de estado, alertas toast y utilidades compartidas.
+   Importado en TODOS los JSP del sistema.
+   ============================================================ */
+
+/* ── Google Fonts: Cinzel (títulos) + Lato (cuerpo) ────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* ── Variables de la paleta MR Books ────────────────────────── */
+:root {
+    --morado-oscuro:     #4b1c71;   /* Fondos principales, headers */
+    --purpura-medio:     #7f4ca5;   /* Botones primarios, acentos */
+    --lavanda-brillante: #b57edc;   /* Hover, íconos activos */
+    --lila-claro:        #dbb6ee;   /* Bordes, sombras suaves */
+    --blanco-lavanda:    #fff0ff;   /* Fondo general de la app */
+    --blanco:            #ffffff;
+    --gris-claro:        #f3f0f7;   /* Fondos de tarjetas */
+    --gris-medio:        #9e8aae;   /* Texto secundario */
+    --gris-texto:        #3a2850;   /* Texto principal oscuro */
+    --rojo-error:        #c0392b;   /* Alertas de error */
+    --verde-exito:       #27ae60;   /* Alertas de éxito */
+    --amarillo-aviso:    #e67e22;   /* Alertas de advertencia */
+
+    /* Sombras */
+    --sombra-suave:  0 2px 12px rgba(75, 28, 113, 0.10);
+    --sombra-media:  0 4px 20px rgba(75, 28, 113, 0.18);
+    --sombra-fuerte: 0 8px 32px rgba(75, 28, 113, 0.28);
+
+    /* Bordes */
+    --radio-sm:  6px;
+    --radio-md:  12px;
+    --radio-lg:  18px;
+    --radio-xl:  28px;
+
+    /* Transición estándar */
+    --transicion: 0.22s ease;
+}
+
+/* ── Reset base ─────────────────────────────────────────────── */
+/* Elimina márgenes y paddings por defecto en todos los elementos */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente y color de texto base para toda la aplicación */
+html, body {
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    color: var(--gris-texto);
+    background-color: var(--blanco-lavanda);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Quita el estilo por defecto de las listas */
+ul, ol { list-style: none; }
+
+/* Links sin subrayado por defecto */
+a { text-decoration: none; color: inherit; }
+
+/* Imágenes responsivas por defecto */
+img { max-width: 100%; display: block; }
+
+/* Botones heredan la fuente del sistema */
+button, input, select, textarea {
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+}
+
+/* ── Títulos con Cinzel ─────────────────────────────────────── */
+/* Todos los headings usan la fuente serif decorativa */
+h1, h2, h3, h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--morado-oscuro);
+    line-height: 1.2;
+}
+
+/* ── Scrollbar personalizado ────────────────────────────────── */
+/* Scrollbar delgado con color de la paleta */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--gris-claro); }
+::-webkit-scrollbar-thumb {
+    background: var(--lila-claro);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--purpura-medio); }
+
+/* ── Selección de texto ─────────────────────────────────────── */
+::selection {
+    background: var(--lavanda-brillante);
+    color: var(--blanco);
+}
+
+/* ============================================================
+   BADGES DE ESTADO
+   Pastillas de color para mostrar estados de entidades
+   (libros, préstamos, reservas, etc.)
+   ============================================================ */
+
+/* Clase base compartida por todos los badges */
+.badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* Badge: estado disponible (verde) */
+.badge-disponible {
+    background: #d4efdf;
+    color: #1e8449;
+}
+
+/* Badge: estado prestado (azul) */
+.badge-prestado {
+    background: #d6eaf8;
+    color: #1a5276;
+}
+
+/* Badge: estado reservado (amarillo) */
+.badge-reservado {
+    background: #fdebd0;
+    color: #a04000;
+}
+
+/* Badge: estado baja (rojo suave) */
+.badge-baja {
+    background: #fadbd8;
+    color: #922b21;
+}
+
+/* Badge: préstamo activo (morado claro) */
+.badge-activo {
+    background: #e8daef;
+    color: #6c3483;
+}
+
+/* Badge: préstamo devuelto (verde) */
+.badge-devuelto {
+    background: #d4efdf;
+    color: #1e8449;
+}
+
+/* Badge: préstamo atrasado (rojo) */
+.badge-atrasado {
+    background: #fadbd8;
+    color: #922b21;
+}
+
+/* Badge: reserva activa (morado) */
+.badge-activa {
+    background: #e8daef;
+    color: #6c3483;
+}
+
+/* Badge: reserva cancelada (gris) */
+.badge-cancelada {
+    background: #eaecee;
+    color: #566573;
+}
+
+/* Badge: reserva completada (verde) */
+.badge-completada {
+    background: #d4efdf;
+    color: #1e8449;
+}
+
+/* Badge: rol Administrador (morado oscuro) */
+.badge-administrador {
+    background: var(--morado-oscuro);
+    color: var(--blanco);
+}
+
+/* Badge: rol Empleado (purpura medio) */
+.badge-empleado {
+    background: var(--purpura-medio);
+    color: var(--blanco);
+}
+
+/* ============================================================
+   ALERTAS / TOAST
+   Mensajes de éxito, error y advertencia flotantes
+   ============================================================ */
+
+/* Contenedor de todos los toasts — esquina inferior derecha */
+.toast-container {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Clase base del toast */
+.toast {
+    min-width: 280px;
+    max-width: 380px;
+    padding: 14px 20px;
+    border-radius: var(--radio-md);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--blanco);
+    box-shadow: var(--sombra-fuerte);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: toastEntrar 0.35s ease, toastSalir 0.35s ease 3.5s forwards;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Barra de progreso en la parte inferior del toast */
+.toast::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: rgba(255,255,255,0.4);
+    animation: toastBarra 3.85s linear forwards;
+}
+
+/* Toast de éxito (verde) */
+.toast-exito  { background: var(--verde-exito); }
+
+/* Toast de error (rojo) */
+.toast-error  { background: var(--rojo-error); }
+
+/* Toast de advertencia (naranja) */
+.toast-aviso  { background: var(--amarillo-aviso); }
+
+/* Icono dentro del toast */
+.toast-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+/* Botón X para cerrar el toast manualmente */
+.toast-cerrar {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 4px;
+    flex-shrink: 0;
+    transition: color var(--transicion);
+}
+.toast-cerrar:hover { color: var(--blanco); }
+
+/* Animación de entrada del toast (aparece desde abajo) */
+@keyframes toastEntrar {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Animación de salida del toast (desaparece hacia abajo) */
+@keyframes toastSalir {
+    from { opacity: 1; transform: translateY(0); }
+    to   { opacity: 0; transform: translateY(20px); pointer-events: none; }
+}
+
+/* Animación de la barra de progreso del toast */
+@keyframes toastBarra {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+
+/* ============================================================
+   BOTONES GLOBALES
+   Estilos base de botones usados en toda la aplicación
+   ============================================================ */
+
+/* Botón primario (morado) */
+.btn-primario {
+    background: var(--purpura-medio);
+    color: var(--blanco);
+    border: none;
+    padding: 9px 22px;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    transition: background var(--transicion), transform var(--transicion), box-shadow var(--transicion);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.btn-primario:hover {
+    background: var(--morado-oscuro);
+    transform: translateY(-1px);
+    box-shadow: var(--sombra-suave);
+}
+
+/* Botón secundario (borde morado, fondo transparente) */
+.btn-secundario {
+    background: transparent;
+    color: var(--purpura-medio);
+    border: 2px solid var(--purpura-medio);
+    padding: 8px 20px;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all var(--transicion);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.btn-secundario:hover {
+    background: var(--purpura-medio);
+    color: var(--blanco);
+}
+
+/* Botón peligro (eliminar — rojo) */
+.btn-peligro {
+    background: var(--rojo-error);
+    color: var(--blanco);
+    border: none;
+    padding: 9px 22px;
+    border-radius: var(--radio-sm);
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 13px;
+    transition: all var(--transicion);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.btn-peligro:hover {
+    background: #a93226;
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   UTILIDADES GENERALES
+   Clases de ayuda reutilizables en cualquier JSP
+   ============================================================ */
+
+/* Ocultar elemento visualmente */
+.oculto { display: none !important; }
+
+/* Texto centrado */
+.text-center { text-align: center; }
+
+/* Espaciado vertical pequeño */
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+
+/* Flex helpers */
+.d-flex          { display: flex; }
+.align-center    { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1           { gap: 8px; }
+.gap-2           { gap: 16px; }
